@@ -1,0 +1,58 @@
+---
+import Icon from '../ui/Icon.astro';
+import { site, consultorios, nav, waLink } from '../../data/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="bg-primary-dark text-white/80">
+  <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="lg:col-span-1">
+      <p class="font-display text-2xl text-white">Francisco Torres</p>
+      <p class="mt-1 text-sm">Licenciado en Kinesiología y Fisiatría. Osteópata.</p>
+      <div class="mt-5 flex gap-3">
+        <a href={site.instagram} target="_blank" rel="noopener" class="inline-flex size-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20" aria-label="Instagram">
+          <Icon name="instagram" size={18} />
+        </a>
+        <a href={site.facebook} target="_blank" rel="noopener" class="inline-flex size-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20" aria-label="Facebook">
+          <Icon name="facebook" size={18} />
+        </a>
+        <a href={waLink()} target="_blank" rel="noopener" class="inline-flex size-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20" aria-label="WhatsApp">
+          <Icon name="whatsapp" size={18} />
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <p class="font-semibold text-white">Contacto</p>
+      <ul class="mt-4 space-y-3 text-sm">
+        <li><a href={site.telefonoHref} class="flex items-center gap-2 hover:text-white"><Icon name="Phone" size={16} /> {site.telefono}</a></li>
+        <li><a href={`mailto:${site.email}`} class="flex items-center gap-2 break-all hover:text-white"><Icon name="Mail" size={16} /> {site.email}</a></li>
+        <li><a href={site.instagram} target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-white"><Icon name="instagram" size={16} /> {site.instagramUser}</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="font-semibold text-white">Consultorios</p>
+      <ul class="mt-4 space-y-4 text-sm">
+        {consultorios.map((c) => (
+          <li>
+            <span class="flex items-center gap-2 text-white"><Icon name="MapPin" size={16} /> {c.ciudad}</span>
+            <span class="mt-1 block pl-6">{c.diasTexto}, {c.horario} hs</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <p class="font-semibold text-white">Secciones</p>
+      <ul class="mt-4 space-y-2 text-sm">
+        {nav.map((n) => <li><a href={n.href} class="hover:text-white">{n.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container-page flex flex-col gap-2 py-6 text-xs sm:flex-row sm:justify-between">
+      <p>© {year} Lic. Francisco Torres. Esquel y Gobernador Costa, Chubut.</p>
+      <p>Sitio por <a href="https://devcraftpablo.online/" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-white">Pablo Proboste</a></p>
+    </div>
+  </div>
+</footer>

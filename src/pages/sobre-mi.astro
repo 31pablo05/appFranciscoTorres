@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/ui/Icon.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import CTABand from '../components/ui/CTABand.astro';
+import perfil from '../assets/img/francisco-perfil.webp';
+
+const formacion = [
+  { title: 'Licenciatura en Kinesiología y Fisiatría', place: 'Universidad de Mendoza · Mendoza, Argentina', tag: 'Grado' },
+  { title: 'Formación en Osteopatía', place: 'Escuela de Osteopatía de Madrid · España', tag: 'Especialización' },
+  { title: 'Estudios complementarios', place: 'UIPTM', tag: 'Formación continua' },
+  { title: 'Formación internacional', place: 'SAINT-MONT · Francia', tag: 'Intercambio' },
+];
+
+const experiencia = [
+  { title: 'Osteópata clínico', place: 'Hospital Rural Roberto Gandini', period: 'Actualidad' },
+  { title: 'Especialista en ATM', place: 'ATM Odontología, Esquel', period: 'Actualidad' },
+  { title: 'Kinesiólogo', place: 'Quality Salud Esquel', period: '2016 a 2020' },
+];
+
+// TODO: confirmar años e instituciones con Francisco y sumar fotos de los certificados
+const certificaciones = [
+  { title: 'Rehabilitación postquirúrgica', detail: 'Diploma de especialización', year: '2017' },
+  { title: 'Rehabilitación cardiopulmonar', detail: 'Posgrado · Fundación Favaloro', year: '2018' },
+  { title: 'Rehabilitación vestibular', detail: 'Curso anual de posgrado', year: '2019' },
+  { title: 'Reeducación Postural Global (RPG)', detail: 'Posgrado', year: '2020' },
+  { title: 'RPG articular cervical', detail: 'Curso superior', year: '2021' },
+  { title: 'Manejo kinésico de ATM', detail: 'Certificación', year: '2022' },
+  { title: 'Osteopatía', detail: 'Escuela de Osteopatía de Madrid', year: '2023' },
+];
+---
+<Layout
+  title="Sobre mí | Lic. Francisco Torres, kinesiólogo y osteópata en Esquel"
+  description="Conocé la formación y experiencia del Lic. Francisco Torres: kinesiólogo (Universidad de Mendoza) y osteópata formado en Madrid, con consultorios en Esquel y Gobernador Costa."
+>
+  <section class="section pt-12 sm:pt-16">
+    <div class="container-page grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <div class="mx-auto w-full max-w-sm">
+        <Image
+          src={perfil}
+          alt="Francisco Torres en su consultorio"
+          widths={[360, 560, 800]}
+          sizes="(min-width: 1024px) 384px, 90vw"
+          loading="eager"
+          class="aspect-[4/5] w-full rounded-[1.5rem] object-cover object-top shadow-[var(--shadow-soft)]"
+        />
+      </div>
+      <div>
+        <p class="eyebrow">Sobre mí</p>
+        <h1 class="mt-3 text-4xl sm:text-5xl">Hola, soy Francisco Torres</h1>
+        <p class="mt-2 text-lg font-medium text-primary">Licenciado en Kinesiología y Fisiatría · Osteópata</p>
+        <blockquote class="mt-6 border-l-2 border-accent pl-5 font-display text-xl italic text-primary-dark">
+          “Mi pasión es acompañarte en el camino hacia un cuerpo más saludable: aliviar el dolor, mejorar tu movilidad y que el bienestar sea parte de tu vida.”
+        </blockquote>
+        <p class="mt-6 text-muted">
+          Trabajo combinando la kinesiología con la osteopatía estructural, visceral y craneal. Atiendo los lunes en Esquel y de martes a viernes en Gobernador Costa, y también me desempeño en el Hospital Rural Roberto Gandini.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="container-page grid gap-14 lg:grid-cols-2">
+      <div>
+        <SectionHeading align="left" eyebrow="Formación" title="Estudios" />
+        <ul class="mt-8 space-y-4">
+          {formacion.map((f) => (
+            <li class="reveal flex gap-4 rounded-[var(--radius-card)] border border-line p-5">
+              <span class="icon-badge"><Icon name="GraduationCap" /></span>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-accent">{f.tag}</p>
+                <h3 class="mt-1 text-lg">{f.title}</h3>
+                <p class="text-sm text-muted">{f.place}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <SectionHeading align="left" eyebrow="Trayectoria" title="Experiencia" />
+        <ol class="mt-8 border-l border-line">
+          {experiencia.map((e) => (
+            <li class="reveal relative pb-8 pl-8 last:pb-0">
+              <span class="absolute top-1.5 -left-[7px] size-3.5 rounded-full border-2 border-cream bg-primary"></span>
+              <p class="text-sm text-muted">{e.period}</p>
+              <h3 class="text-lg">{e.title}</h3>
+              <p class="text-muted">{e.place}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page">
+      <SectionHeading eyebrow="Formación continua" title="Posgrados y certificaciones" />
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {certificaciones.map((c) => (
+          <li class="card reveal flex items-start gap-4">
+            <span class="icon-badge"><Icon name="Award" /></span>
+            <div>
+              <h3 class="text-lg">{c.title}</h3>
+              <p class="text-sm text-muted">{c.detail} · {c.year}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CTABand title="¿Charlamos sobre tu caso?" />
+</Layout>

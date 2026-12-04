@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/ui/Icon.astro';
+import TurnoForm from '../components/turnos/TurnoForm.jsx';
+import { site, consultorios, waLink } from '../data/site.js';
+---
+<Layout
+  title="Pedir turno | Osteopatía y Kinesiología en Esquel y Gobernador Costa"
+  description="Reservá tu turno con el Lic. Francisco Torres en Esquel (lunes) o Gobernador Costa (martes a viernes). Elegí día y horario y envialo por WhatsApp."
+>
+  <section class="section pt-12 sm:pt-16">
+    <div class="container-page grid gap-12 lg:grid-cols-[1.3fr_0.7fr]">
+      <div>
+        <p class="eyebrow">Turnos</p>
+        <h1 class="mt-3 text-4xl sm:text-5xl">Pedí tu turno</h1>
+        <p class="lead mt-4 max-w-xl">Elegí consultorio, día y horario. El mensaje se arma solo y lo enviás por WhatsApp.</p>
+        <div class="card mt-10 p-6 sm:p-8">
+          <TurnoForm client:visible />
+        </div>
+      </div>
+
+      <aside class="space-y-6 lg:pt-28">
+        <div class="card">
+          <h2 class="text-xl">Horarios</h2>
+          <ul class="mt-4 space-y-4">
+            {consultorios.map((c) => (
+              <li class="flex gap-3">
+                <Icon name="MapPin" size={20} class="mt-0.5 shrink-0 text-primary" />
+                <div>
+                  <p class="font-semibold">{c.ciudad}</p>
+                  <p class="text-sm text-muted">{c.lugar}</p>
+                  <p class="text-sm text-muted">{c.diasTexto}, {c.horario} hs</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="card">
+          <h2 class="text-xl">¿Preferís escribir directo?</h2>
+          <ul class="mt-4 space-y-3 text-[0.95rem]">
+            <li><a href={waLink()} target="_blank" rel="noopener" class="flex items-center gap-2 text-primary hover:underline"><Icon name="whatsapp" size={18} /> WhatsApp</a></li>
+            <li><a href={site.telefonoHref} class="flex items-center gap-2 text-primary hover:underline"><Icon name="Phone" size={18} /> {site.telefono}</a></li>
+            <li><a href={`mailto:${site.email}`} class="flex items-center gap-2 break-all text-primary hover:underline"><Icon name="Mail" size={18} /> {site.email}</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Layout>
