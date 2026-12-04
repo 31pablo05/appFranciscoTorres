@@ -40,16 +40,17 @@ const razones = [
 >
   <!-- HERO -->
   <section class="relative overflow-hidden">
-    <div class="container-page grid items-center gap-10 pt-10 pb-0 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pt-16">
-      <div class="pb-4 lg:pb-20">
+    <div class="container-page grid items-center gap-12 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:py-20">
+      <div>
         <p class="eyebrow">Lic. Francisco Torres</p>
-        <h1 class="mt-4 text-[2.4rem] leading-[1.08] sm:text-5xl lg:text-[3.6rem]">
-          Osteopatía y kinesiología en Esquel y Gobernador Costa
+        <h1 class="mt-5 text-[2.5rem] leading-[1.05] sm:text-[3.4rem] lg:text-[3.9rem]">
+          Osteopatía y kinesiología
+          <span class="mt-2 block font-display text-[0.62em] italic leading-tight text-primary">en Esquel y Gobernador Costa</span>
         </h1>
-        <p class="lead mt-6 max-w-xl">
+        <p class="lead mt-7 max-w-lg">
           Tratamientos manuales personalizados para aliviar el dolor, recuperar movilidad y volver a hacer lo que te gusta.
         </p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
           <a href={waLink()} target="_blank" rel="noopener" class="btn-primary">
             <Icon name="whatsapp" size={18} /> Pedir turno por WhatsApp
           </a>
@@ -57,24 +58,38 @@ const razones = [
             Conocer los tratamientos <Icon name="ArrowRight" size={18} />
           </a>
         </div>
-        <ul class="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-line pt-6 text-sm text-muted">
-          <li><span class="block font-display text-2xl text-primary-dark">+{site.aniosExperiencia}</span> años de experiencia</li>
-          <li><span class="block font-display text-2xl text-primary-dark">2</span> consultorios en Chubut</li>
-          <li><span class="block font-display text-2xl text-primary-dark">7+</span> posgrados y certificaciones</li>
-        </ul>
+        <dl class="mt-12 flex max-w-lg divide-x divide-line border-t border-line pt-7">
+          <div class="pr-6 sm:pr-8">
+            <dt class="sr-only">Experiencia</dt>
+            <dd class="font-display text-4xl text-primary-dark">+{site.aniosExperiencia}</dd>
+            <dd class="mt-1 text-sm text-muted">años de experiencia</dd>
+          </div>
+          <div class="px-6 sm:px-8">
+            <dt class="sr-only">Consultorios</dt>
+            <dd class="font-display text-4xl text-primary-dark">2</dd>
+            <dd class="mt-1 text-sm text-muted">consultorios</dd>
+          </div>
+          <div class="pl-6 sm:pl-8">
+            <dt class="sr-only">Formación</dt>
+            <dd class="font-display text-4xl text-primary-dark">7+</dd>
+            <dd class="mt-1 text-sm text-muted">posgrados</dd>
+          </div>
+        </dl>
       </div>
 
-      <div class="relative mx-auto w-full max-w-[22rem] sm:max-w-sm lg:max-w-md lg:self-end">
-        <div class="absolute inset-x-0 bottom-0 top-[16%] rounded-t-[999px] bg-sand" aria-hidden="true"></div>
-        <Image
-          src={hero}
-          alt="Lic. Francisco Torres, kinesiólogo y osteópata"
-          widths={[400, 640, 900]}
-          sizes="(min-width: 1024px) 440px, (min-width: 640px) 384px, 352px"
-          loading="eager"
-          fetchpriority="high"
-          class="relative h-auto w-full"
-        />
+      <div class="relative mx-auto w-full max-w-[20rem] sm:max-w-sm lg:max-w-[26rem]">
+        <div class="absolute -inset-3 rounded-t-[999px] rounded-b-[2rem] border border-accent/25" aria-hidden="true"></div>
+        <div class="relative aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-[1.75rem] bg-gradient-to-b from-sand to-[#ddd2bf]">
+          <Image
+            src={hero}
+            alt="Lic. Francisco Torres, kinesiólogo y osteópata"
+            widths={[400, 640, 900]}
+            sizes="(min-width: 1024px) 416px, (min-width: 640px) 384px, 320px"
+            loading="eager"
+            fetchpriority="high"
+            class="absolute inset-x-0 top-[5%] h-auto w-full"
+          />
+        </div>
       </div>
     </div>
   </section>
@@ -89,12 +104,12 @@ const razones = [
         title="¿En qué te puedo ayudar?"
         text="La osteopatía y la kinesiología trabajan sobre el origen del dolor, no solo sobre el síntoma."
       />
-      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <ul class="mt-14 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
         {condiciones.map((c) => (
-          <li class="card reveal">
-            <span class="icon-badge"><Icon name={c.icon} /></span>
+          <li class="reveal group border-t border-line py-7">
+            <Icon name={c.icon} size={26} class="text-accent" />
             <h3 class="mt-4 text-xl">{c.title}</h3>
-            <p class="mt-2 text-[0.95rem] text-muted">{c.desc}</p>
+            <p class="mt-2 text-[0.95rem] leading-relaxed text-muted">{c.desc}</p>
           </li>
         ))}
       </ul>
@@ -109,7 +124,7 @@ const razones = [
   <!-- CÓMO ES UNA SESIÓN -->
   <section class="section bg-sand/60">
     <div class="container-page grid items-center gap-12 lg:grid-cols-2">
-      <div class="reveal overflow-hidden rounded-[1.25rem] bg-primary-dark shadow-[var(--shadow-soft)]">
+      <div class="reveal overflow-hidden rounded-[1.25rem] bg-black shadow-[var(--shadow-soft)]">
         <video class="aspect-video w-full" controls preload="none" playsinline poster={poster.src}>
           <source src="/media/tratamiento.mp4" type="video/mp4" />
           Tu navegador no puede reproducir este video.
@@ -135,20 +150,23 @@ const razones = [
 
   <!-- POR QUÉ -->
   <section class="section">
-    <div class="container-page">
-      <SectionHeading eyebrow="Por qué elegirme" title="Atención cercana, con respaldo profesional" />
-      <ul class="mt-12 grid gap-8 md:grid-cols-3">
-        {razones.map((r) => (
-          <li class="reveal text-center">
-            <span class="icon-badge size-14"><Icon name={r.icon} size={26} /></span>
-            <h3 class="mt-4 text-xl">{r.title}</h3>
-            <p class="mx-auto mt-2 max-w-xs text-muted">{r.desc}</p>
+    <div class="container-page grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div class="lg:sticky lg:top-32 lg:self-start">
+        <SectionHeading align="left" eyebrow="Por qué elegirme" title="Atención cercana, con respaldo profesional" />
+        <p class="reveal mt-5 text-muted">Cada paciente es distinto. Por eso cada tratamiento empieza escuchándote y termina con un plan pensado para vos.</p>
+        <a href="/sobre-mi" class="reveal btn-outline mt-8">Conocé mi formación <Icon name="ArrowRight" size={18} /></a>
+      </div>
+      <ol class="divide-y divide-line border-y border-line">
+        {razones.map((r, i) => (
+          <li class="reveal flex gap-6 py-8">
+            <span class="w-14 shrink-0 font-display text-4xl italic text-accent/80">0{i + 1}</span>
+            <div>
+              <h3 class="text-2xl">{r.title}</h3>
+              <p class="mt-2 text-muted">{r.desc}</p>
+            </div>
           </li>
         ))}
-      </ul>
-      <p class="reveal mt-12 text-center">
-        <a href="/sobre-mi" class="btn-outline">Conocé mi formación <Icon name="ArrowRight" size={18} /></a>
-      </p>
+      </ol>
     </div>
   </section>
 

@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import Icon from '../components/ui/Icon.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 import CTABand from '../components/ui/CTABand.astro';
-import perfil from '../assets/img/francisco-perfil.webp';
+import perfil from '../assets/img/francisco-hero.webp';
 
 const formacion = [
   { title: 'Licenciatura en Kinesiología y Fisiatría', place: 'Universidad de Mendoza · Mendoza, Argentina', tag: 'Grado' },
@@ -36,15 +36,18 @@ const certificaciones = [
 >
   <section class="section pt-12 sm:pt-16">
     <div class="container-page grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-      <div class="mx-auto w-full max-w-sm">
-        <Image
-          src={perfil}
-          alt="Francisco Torres en su consultorio"
-          widths={[360, 560, 800]}
-          sizes="(min-width: 1024px) 384px, 90vw"
-          loading="eager"
-          class="aspect-[4/5] w-full rounded-[1.5rem] object-cover object-top shadow-[var(--shadow-soft)]"
-        />
+      <div class="relative mx-auto w-full max-w-[20rem] sm:max-w-sm">
+        <div class="absolute -inset-3 rounded-t-[999px] rounded-b-[2rem] border border-accent/25" aria-hidden="true"></div>
+        <div class="relative aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-[1.75rem] bg-gradient-to-b from-primary-soft to-[#c9d9dc]">
+          <Image
+            src={perfil}
+            alt="Lic. Francisco Torres"
+            widths={[400, 640, 900]}
+            sizes="(min-width: 640px) 384px, 320px"
+            loading="eager"
+            class="absolute inset-x-0 top-[5%] h-auto w-full"
+          />
+        </div>
       </div>
       <div>
         <p class="eyebrow">Sobre mí</p>
@@ -60,19 +63,16 @@ const certificaciones = [
     </div>
   </section>
 
-  <section class="section bg-white">
+  <section class="section bg-white/70">
     <div class="container-page grid gap-14 lg:grid-cols-2">
       <div>
         <SectionHeading align="left" eyebrow="Formación" title="Estudios" />
-        <ul class="mt-8 space-y-4">
+        <ul class="mt-8 divide-y divide-line border-y border-line">
           {formacion.map((f) => (
-            <li class="reveal flex gap-4 rounded-[var(--radius-card)] border border-line p-5">
-              <span class="icon-badge"><Icon name="GraduationCap" /></span>
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-accent">{f.tag}</p>
-                <h3 class="mt-1 text-lg">{f.title}</h3>
-                <p class="text-sm text-muted">{f.place}</p>
-              </div>
+            <li class="reveal py-5">
+              <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent">{f.tag}</p>
+              <h3 class="mt-1.5 text-xl">{f.title}</h3>
+              <p class="mt-0.5 text-sm text-muted">{f.place}</p>
             </li>
           ))}
         </ul>
@@ -96,13 +96,13 @@ const certificaciones = [
   <section class="section">
     <div class="container-page">
       <SectionHeading eyebrow="Formación continua" title="Posgrados y certificaciones" />
-      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
         {certificaciones.map((c) => (
-          <li class="card reveal flex items-start gap-4">
-            <span class="icon-badge"><Icon name="Award" /></span>
+          <li class="reveal flex items-baseline gap-4 border-t border-line py-5">
+            <span class="font-display text-lg italic text-accent">{c.year}</span>
             <div>
               <h3 class="text-lg">{c.title}</h3>
-              <p class="text-sm text-muted">{c.detail} · {c.year}</p>
+              <p class="text-sm text-muted">{c.detail}</p>
             </div>
           </li>
         ))}

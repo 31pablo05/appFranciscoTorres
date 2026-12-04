@@ -56,9 +56,9 @@ const faqSchema = {
           Con técnicas manuales, estiramientos y ejercicios terapéuticos se corrigen zonas que perdieron movilidad, para que el cuerpo funcione mejor y el alivio dure.
         </p>
       </div>
-      <div class="grid grid-cols-2 gap-4">
-        <Image src={terapia} alt="Terapia manual osteopática sobre la espalda" widths={[320, 520, 760]} sizes="(min-width: 1024px) 280px, 45vw" loading="eager" class="aspect-[3/4] h-full w-full rounded-[1.25rem] object-cover" />
-        <Image src={evaluacion} alt="Evaluación postural de hombro y espalda" widths={[320, 520, 760]} sizes="(min-width: 1024px) 280px, 45vw" loading="eager" class="mt-10 aspect-[3/4] h-full w-full rounded-[1.25rem] object-cover" />
+      <div class="grid grid-cols-2 items-start gap-4">
+        <Image src={terapia} alt="Terapia manual osteopática sobre la espalda" widths={[320, 520, 760]} sizes="(min-width: 1024px) 280px, 45vw" loading="eager" class="aspect-[3/4] w-full rounded-t-[999px] rounded-b-[1.25rem] object-cover" />
+        <Image src={evaluacion} alt="Evaluación postural de hombro y espalda" widths={[320, 520, 760]} sizes="(min-width: 1024px) 280px, 45vw" loading="eager" class="mt-12 aspect-[3/4] w-full rounded-[1.25rem] object-cover" />
       </div>
     </div>
   </section>
@@ -66,10 +66,10 @@ const faqSchema = {
   <section class="section bg-white">
     <div class="container-page">
       <SectionHeading eyebrow="Bases" title="Principios de la osteopatía" />
-      <ul class="mt-12 grid gap-5 sm:grid-cols-2">
+      <ul class="mt-12 grid gap-x-12 sm:grid-cols-2">
         {principios.map((p, i) => (
-          <li class="reveal flex gap-5 rounded-[var(--radius-card)] border border-line p-6">
-            <span class="font-display text-3xl text-accent">0{i + 1}</span>
+          <li class="reveal flex gap-5 border-t border-line pt-6 pb-4">
+            <span class="w-11 shrink-0 font-display text-3xl italic text-accent/80">0{i + 1}</span>
             <div>
               <h3 class="text-xl">{p.title}</h3>
               <p class="mt-2 text-muted">{p.desc}</p>
@@ -84,12 +84,12 @@ const faqSchema = {
     <div class="container-page grid items-start gap-12 lg:grid-cols-2">
       <div>
         <SectionHeading align="left" eyebrow="Cómo trabajo" title="Técnicas terapéuticas" />
-        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+        <ul class="mt-8 grid gap-x-8 sm:grid-cols-2">
           {tecnicas.map((t) => (
-            <li class="card reveal">
-              <span class="icon-badge"><Icon name={t.icon} /></span>
-              <h3 class="mt-3 text-lg">{t.title}</h3>
-              <p class="mt-1 text-sm text-muted">{t.desc}</p>
+            <li class="reveal border-t border-line py-6">
+              <Icon name={t.icon} size={26} class="text-accent" />
+              <h3 class="mt-3 text-xl">{t.title}</h3>
+              <p class="mt-1 text-[0.95rem] text-muted">{t.desc}</p>
             </li>
           ))}
         </ul>

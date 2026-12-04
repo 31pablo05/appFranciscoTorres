@@ -8,10 +8,17 @@ const {
 ---
 <section class="section">
   <div class="container-page">
-    <div class="reveal relative overflow-hidden rounded-[1.5rem] bg-primary-dark px-6 py-12 text-center sm:px-12 sm:py-16">
-      <h2 class="mx-auto max-w-2xl text-3xl text-white sm:text-4xl">{title}</h2>
+    <div class="reveal relative isolate overflow-hidden rounded-[1.75rem] bg-primary-dark px-6 py-14 text-center sm:px-12 sm:py-20">
+      <svg class="absolute -top-24 -right-24 -z-10 size-[26rem] text-white/[0.06]" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="100" cy="100" r="98" /><circle cx="100" cy="100" r="76" /><circle cx="100" cy="100" r="54" />
+      </svg>
+      <svg class="absolute -bottom-32 -left-28 -z-10 size-[22rem] text-[#d9b48f]/10" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="100" cy="100" r="98" /><circle cx="100" cy="100" r="70" />
+      </svg>
+      <p class="text-sm font-semibold uppercase tracking-[0.14em] text-[#d9b48f]">Turnos</p>
+      <h2 class="mx-auto mt-3 max-w-2xl text-3xl text-white sm:text-[2.6rem]">{title}</h2>
       <p class="mx-auto mt-4 max-w-xl text-white/75">{text}</p>
-      <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+      <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
         <a href={waLink()} target="_blank" rel="noopener" class="btn-light">
           <Icon name="whatsapp" size={18} /> Escribir por WhatsApp
         </a>

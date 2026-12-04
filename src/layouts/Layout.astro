@@ -14,7 +14,9 @@ const {
   noindex = false,
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE_URL).href;
+// build.format 'file' genera /pagina.html; la URL pública es /pagina (cleanUrls en Vercel)
+const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
+const canonical = new URL(cleanPath, SITE_URL).href;
 const ogUrl = new URL(ogImage, SITE_URL).href;
 
 // JSON-LD base: el profesional + un consultorio por localidad

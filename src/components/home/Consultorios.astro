@@ -2,23 +2,21 @@
 import Icon from '../ui/Icon.astro';
 import { consultorios } from '../../data/site.js';
 ---
-<section class="border-y border-line bg-white" aria-labelledby="consultorios-titulo">
-  <div class="container-page grid gap-8 py-10 md:grid-cols-[1fr_2fr] md:items-center">
-    <div>
-      <h2 id="consultorios-titulo" class="text-2xl">Días y horarios</h2>
-      <p class="mt-2 text-muted">Atiendo en dos localidades de Chubut. Turnos con un día de anticipación.</p>
+<section class="bg-primary-dark text-white" aria-labelledby="consultorios-titulo">
+  <div class="container-page grid gap-8 py-10 md:grid-cols-[1fr_1.4fr_1.4fr] md:items-center md:gap-0 md:divide-x md:divide-white/15">
+    <div class="md:pr-10">
+      <h2 id="consultorios-titulo" class="text-2xl text-white">Días y horarios</h2>
+      <p class="mt-1 text-sm text-white/70">Turnos con un día de anticipación</p>
     </div>
-    <ul class="grid gap-4 sm:grid-cols-2">
-      {consultorios.map((c) => (
-        <li class="flex gap-4 rounded-[var(--radius-card)] bg-cream p-5">
-          <span class="icon-badge"><Icon name="MapPin" /></span>
-          <div>
-            <p class="font-display text-xl text-primary-dark">{c.ciudad}</p>
-            <p class="text-sm text-muted">{c.lugar}</p>
-            <p class="mt-2 flex items-center gap-2 font-medium"><Icon name="Clock" size={16} class="text-primary" /> {c.diasTexto} · {c.horario} hs</p>
-          </div>
-        </li>
-      ))}
-    </ul>
+    {consultorios.map((c) => (
+      <div class="flex items-start gap-4 md:px-10">
+        <Icon name="MapPin" size={22} class="mt-1 shrink-0 text-[#d9b48f]" />
+        <div>
+          <p class="font-display text-xl text-white">{c.ciudad}</p>
+          <p class="text-sm text-white/70">{c.lugar}</p>
+          <p class="mt-2 text-[0.95rem] text-white/90">{c.diasTexto}<br />{c.horario} hs</p>
+        </div>
+      </div>
+    ))}
   </div>
 </section>
