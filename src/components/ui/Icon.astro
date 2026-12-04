@@ -1,0 +1,24 @@
+---
+// Íconos SVG inline renderizados en el build (cero JS en el navegador).
+// name: nombre de Lucide en PascalCase (ej. "Phone") o una marca: "whatsapp" | "instagram" | "facebook"
+import * as lucide from 'lucide-static';
+import { siWhatsapp, siInstagram, siFacebook } from 'simple-icons';
+
+const { name, size = 20, class: className = '', label } = Astro.props;
+const brands = { whatsapp: siWhatsapp, instagram: siInstagram, facebook: siFacebook };
+const aria = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
+
+let svg = '';
+if (brands[name]) {
+  svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="currentColor" class="${className}" ${aria}><path d="${brands[name].path}"/></svg>`;
+} else if (lucide[name]) {
+  svg = lucide[name]
+    .replace(/width="24"/, `width="${size}"`)
+    .replace(/height="24"/, `height="${size}"`)
+    .replace(/class="[^"]*"/, `class="${className}" ${aria}`)
+    .replace(/stroke-width="2"/, 'stroke-width="1.75"');
+} else {
+  throw new Error(`Icono desconocido: ${name}`);
+}
+---
+<Fragment set:html={svg} />

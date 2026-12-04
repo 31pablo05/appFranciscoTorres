@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/img/logo-mark.png';
+import Icon from '../ui/Icon.astro';
+import { nav, waLink } from '../../data/site.js';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="sticky top-0 z-40 border-b border-line/80 bg-cream/90 backdrop-blur-md">
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded focus:bg-white focus:px-3 focus:py-2">Saltar al contenido</a>
+  <div class="container-page flex h-16 items-center justify-between sm:h-20">
+    <a href="/" class="flex items-center gap-3">
+      <Image src={logo} alt="" width={44} height={44} class="size-10 sm:size-11" loading="eager" />
+      <span class="leading-tight">
+        <span class="block font-display text-lg font-semibold text-primary-dark sm:text-xl">Francisco Torres</span>
+        <span class="block text-xs tracking-wide text-muted">Osteopatía y Kinesiología</span>
+      </span>
+    </a>
+
+    <nav aria-label="Principal" class="hidden items-center gap-1 md:flex">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+          class:list={[
+            'rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors',
+            isActive(item.href) ? 'bg-primary-soft text-primary-dark' : 'text-muted hover:text-primary-dark',
+          ]}
+        >{item.label}</a>
+      ))}
+      <a href={waLink()} target="_blank" rel="noopener" class="btn-primary ml-3 !px-5 !py-2.5 text-[0.95rem]">
+        <Icon name="whatsapp" size={18} /> Pedir turno
+      </a>
+    </nav>
+
+    <button
+      type="button"
+      class="inline-flex size-11 items-center justify-center rounded-full text-primary-dark hover:bg-primary-soft md:hidden"
+      aria-controls="menu-movil"
+      aria-expanded="false"
+      aria-label="Abrir menú"
+      data-menu-toggle
+    >
+      <span data-icon-open><Icon name="Menu" size={24} /></span>
+      <span data-icon-close hidden><Icon name="X" size={24} /></span>
+    </button>
+  </div>
+
+  <nav id="menu-movil" aria-label="Principal" class="border-t border-line bg-cream md:hidden" hidden>
+    <ul class="container-page flex flex-col py-3">
+      {nav.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class:list={[
+              'block rounded-lg px-3 py-3 text-lg',
+              isActive(item.href) ? 'font-semibold text-primary-dark' : 'text-ink',
+            ]}
+          >{item.label}</a>
+        </li>
+      ))}
+      <li class="pt-2 pb-2">
+        <a href={waLink()} target="_blank" rel="noopener" class="btn-primary w-full">
+          <Icon name="whatsapp" size={18} /> Pedir turno por WhatsApp
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const btn = document.querySelector('[data-menu-toggle]');
+  const menu = document.getElementById('menu-movil');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    btn.setAttribute('aria-label', open ? 'Abrir menú' : 'Cerrar menú');
+    menu.hidden = open;
+    btn.querySelector('[data-icon-open]').hidden = !open;
+    btn.querySelector('[data-icon-close]').hidden = open;
+  });
+</script>

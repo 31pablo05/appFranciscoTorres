@@ -1,0 +1,146 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/ui/Icon.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import CTABand from '../components/ui/CTABand.astro';
+import { faqs } from '../data/faq.js';
+import terapia from '../assets/img/terapia-manual.webp';
+import evaluacion from '../assets/img/evaluacion-postural.webp';
+import columna from '../assets/img/modelo-columna.webp';
+import nervioso1 from '../assets/img/sistema-nervioso-1.webp';
+import nervioso2 from '../assets/img/sistema-nervioso-2.webp';
+
+const principios = [
+  { title: 'El cuerpo es una unidad', desc: 'Los sistemas musculoesquelético, nervioso y circulatorio trabajan en conjunto. Un problema en una zona puede repercutir en otra.' },
+  { title: 'Capacidad de autorregulación', desc: 'El cuerpo tiene mecanismos propios de reparación. La osteopatía libera restricciones para que funcionen mejor.' },
+  { title: 'Estructura y función', desc: 'Una alteración articular o una tensión muscular puede afectar el funcionamiento de órganos y sistemas.' },
+  { title: 'Mirada integral', desc: 'Buscamos el origen del problema, que puede ser físico, postural o vinculado al estrés.' },
+];
+
+const tecnicas = [
+  { icon: 'Move', title: 'Técnicas articulares', desc: 'Para recuperar la movilidad de las articulaciones.' },
+  { icon: 'Hand', title: 'Terapia manual y masaje', desc: 'Relajación muscular y mejora de la circulación.' },
+  { icon: 'Activity', title: 'Estiramientos dirigidos', desc: 'Elongación controlada para ganar flexibilidad.' },
+  { icon: 'Dumbbell', title: 'Ejercicio terapéutico', desc: 'Fortalecimiento y reeducación del movimiento.' },
+];
+
+const beneficios = [
+  'Alivio del dolor muscular, articular y tensional',
+  'Más movilidad y flexibilidad',
+  'Mejor postura y menos desequilibrios',
+  'Menos estrés y mejor descanso',
+  'Mejor circulación y drenaje',
+  'Recuperación más rápida después de lesiones',
+];
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Layout
+  title="Osteopatía en Esquel y Gobernador Costa | Lic. Francisco Torres"
+  description="Qué es la osteopatía, qué trata y cómo es el tratamiento. Osteopatía y terapia manual en Esquel y Gobernador Costa, Chubut, con el Lic. Francisco Torres."
+  schema={[faqSchema]}
+>
+  <section class="section pt-12 sm:pt-16">
+    <div class="container-page grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow">Osteopatía</p>
+        <h1 class="mt-3 text-4xl sm:text-5xl">Un tratamiento manual que busca el origen del dolor</h1>
+        <p class="lead mt-6">
+          La osteopatía es una terapia integral que reconoce la capacidad natural del cuerpo para recuperarse, y trabaja sobre la relación entre el sistema musculoesquelético y la salud general.
+        </p>
+        <p class="mt-4 text-muted">
+          Con técnicas manuales, estiramientos y ejercicios terapéuticos se corrigen zonas que perdieron movilidad, para que el cuerpo funcione mejor y el alivio dure.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <Image src={terapia} alt="Terapia manual osteopática sobre la espalda" widths={[320, 520, 760]} sizes="(min-width: 1024px) 280px, 45vw" loading="eager" class="aspect-[3/4] h-full w-full rounded-[1.25rem] object-cover" />
+        <Image src={evaluacion} alt="Evaluación postural de hombro y espalda" widths={[320, 520, 760]} sizes="(min-width: 1024px) 280px, 45vw" loading="eager" class="mt-10 aspect-[3/4] h-full w-full rounded-[1.25rem] object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="container-page">
+      <SectionHeading eyebrow="Bases" title="Principios de la osteopatía" />
+      <ul class="mt-12 grid gap-5 sm:grid-cols-2">
+        {principios.map((p, i) => (
+          <li class="reveal flex gap-5 rounded-[var(--radius-card)] border border-line p-6">
+            <span class="font-display text-3xl text-accent">0{i + 1}</span>
+            <div>
+              <h3 class="text-xl">{p.title}</h3>
+              <p class="mt-2 text-muted">{p.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-page grid items-start gap-12 lg:grid-cols-2">
+      <div>
+        <SectionHeading align="left" eyebrow="Cómo trabajo" title="Técnicas terapéuticas" />
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+          {tecnicas.map((t) => (
+            <li class="card reveal">
+              <span class="icon-badge"><Icon name={t.icon} /></span>
+              <h3 class="mt-3 text-lg">{t.title}</h3>
+              <p class="mt-1 text-sm text-muted">{t.desc}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <SectionHeading align="left" eyebrow="Resultados" title="Beneficios" />
+        <ul class="mt-8 space-y-3">
+          {beneficios.map((b) => (
+            <li class="reveal flex items-start gap-3">
+              <Icon name="CircleCheck" size={22} class="mt-0.5 shrink-0 text-primary" />
+              <span>{b}</span>
+            </li>
+          ))}
+        </ul>
+        <Image src={columna} alt="Modelo anatómico de columna vertebral" widths={[480, 720]} sizes="(min-width: 1024px) 520px, 90vw" class="reveal mt-10 aspect-[16/10] w-full rounded-[1.25rem] object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-sand/60">
+    <div class="container-page">
+      <SectionHeading eyebrow="Material para pacientes" title="El sistema nervioso y su relación con el cuerpo" text="El sistema nervioso conecta cada órgano y músculo. Por eso un problema en la columna puede manifestarse lejos de donde empieza." />
+      <div class="mt-12 grid gap-6 sm:grid-cols-2">
+        <figure class="reveal card p-3">
+          <Image src={nervioso1} alt="Infografía: sistema nervioso simpático y parasimpático" widths={[400, 640]} sizes="(min-width: 640px) 45vw, 90vw" class="w-full rounded-lg" />
+          <figcaption class="px-2 pt-3 pb-1 text-sm text-muted">Sistema nervioso simpático y parasimpático</figcaption>
+        </figure>
+        <figure class="reveal card p-3">
+          <Image src={nervioso2} alt="Infografía: inervación de los órganos desde la médula espinal" widths={[400, 629]} sizes="(min-width: 640px) 45vw, 90vw" class="w-full rounded-lg" />
+          <figcaption class="px-2 pt-3 pb-1 text-sm text-muted">Inervación de los órganos desde la médula espinal</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="preguntas">
+    <div class="container-page max-w-3xl">
+      <SectionHeading eyebrow="Dudas frecuentes" title="Preguntas frecuentes" />
+      <div class="mt-10 divide-y divide-line border-y border-line">
+        {faqs.map((f) => (
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg text-primary-dark [&::-webkit-details-marker]:hidden">
+              {f.q}
+              <Icon name="ChevronDown" size={20} class="shrink-0 text-primary transition-transform group-open:rotate-180" />
+            </summary>
+            <p class="mt-3 text-muted">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</Layout>

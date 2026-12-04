@@ -1,0 +1,156 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/ui/Icon.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import CTABand from '../components/ui/CTABand.astro';
+import Consultorios from '../components/home/Consultorios.astro';
+import { site, waLink } from '../data/site.js';
+import hero from '../assets/img/francisco-hero.webp';
+import posterSrc from '../assets/img/video-poster.webp';
+
+const poster = await getImage({ src: posterSrc, width: 1280, format: 'webp', quality: 70 });
+
+const condiciones = [
+  { icon: 'Bone', title: 'Dolor de espalda y cuello', desc: 'Lumbalgias, cervicalgias, contracturas y molestias en hombros y extremidades.' },
+  { icon: 'Hand', title: 'Dolores articulares', desc: 'Rigidez y dolor en rodillas, codos, muñecas y tobillos.' },
+  { icon: 'Brain', title: 'Cefaleas y migrañas', desc: 'Osteopatía craneal para reducir tensiones de cabeza y cuello.' },
+  { icon: 'Smile', title: 'ATM y bruxismo', desc: 'Dolor y disfunción de la articulación temporomandibular.' },
+  { icon: 'Dumbbell', title: 'Lesiones deportivas', desc: 'Rehabilitación y prevención de esguinces, desgarros y tendinitis.' },
+  { icon: 'PersonStanding', title: 'Problemas posturales', desc: 'Corrección de desequilibrios por tensiones prolongadas o trabajo.' },
+  { icon: 'Soup', title: 'Trastornos digestivos', desc: 'Técnicas viscerales como complemento para estreñimiento o colon irritable.' },
+  { icon: 'HeartPulse', title: 'Circulación', desc: 'Drenaje y técnicas para reducir hinchazón y pesadez en piernas.' },
+];
+
+const pasos = [
+  { title: 'Evaluación', desc: 'Charlamos sobre tu historia, revisamos estudios si los tenés y evalúo postura y movilidad.' },
+  { title: 'Tratamiento manual', desc: 'Técnicas suaves y precisas adaptadas a vos: osteopáticas, kinésicas y de terapia manual.' },
+  { title: 'Plan y seguimiento', desc: 'Te llevás ejercicios y recomendaciones, y definimos juntos cuántas sesiones hacen falta.' },
+];
+
+const razones = [
+  { icon: 'HandHeart', title: 'Tratamiento personalizado', desc: 'Cada sesión se arma según tu caso y tus objetivos, no hay recetas iguales.' },
+  { icon: 'GraduationCap', title: 'Formación sólida', desc: 'Licenciado en Kinesiología (Universidad de Mendoza) y formación en Osteopatía en Madrid.' },
+  { icon: 'Stethoscope', title: 'Experiencia clínica', desc: 'Atención en Hospital Rural, clínica privada y consultorio, en Esquel y Gobernador Costa.' },
+];
+---
+<Layout
+  title="Osteópata y Kinesiólogo en Esquel y Gobernador Costa | Lic. Francisco Torres"
+  description="Lic. Francisco Torres, kinesiólogo y osteópata en Esquel y Gobernador Costa, Chubut. Tratamiento de dolor de espalda, cuello, ATM, lesiones deportivas y más. Pedí tu turno por WhatsApp."
+>
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="container-page grid items-center gap-10 pt-10 pb-0 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pt-16">
+      <div class="pb-4 lg:pb-20">
+        <p class="eyebrow">Lic. Francisco Torres</p>
+        <h1 class="mt-4 text-[2.4rem] leading-[1.08] sm:text-5xl lg:text-[3.6rem]">
+          Osteopatía y kinesiología en Esquel y Gobernador Costa
+        </h1>
+        <p class="lead mt-6 max-w-xl">
+          Tratamientos manuales personalizados para aliviar el dolor, recuperar movilidad y volver a hacer lo que te gusta.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href={waLink()} target="_blank" rel="noopener" class="btn-primary">
+            <Icon name="whatsapp" size={18} /> Pedir turno por WhatsApp
+          </a>
+          <a href="/osteopatia" class="btn-outline">
+            Conocer los tratamientos <Icon name="ArrowRight" size={18} />
+          </a>
+        </div>
+        <ul class="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-line pt-6 text-sm text-muted">
+          <li><span class="block font-display text-2xl text-primary-dark">+{site.aniosExperiencia}</span> años de experiencia</li>
+          <li><span class="block font-display text-2xl text-primary-dark">2</span> consultorios en Chubut</li>
+          <li><span class="block font-display text-2xl text-primary-dark">7+</span> posgrados y certificaciones</li>
+        </ul>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-[22rem] sm:max-w-sm lg:max-w-md lg:self-end">
+        <div class="absolute inset-x-0 bottom-0 top-[16%] rounded-t-[999px] bg-sand" aria-hidden="true"></div>
+        <Image
+          src={hero}
+          alt="Lic. Francisco Torres, kinesiólogo y osteópata"
+          widths={[400, 640, 900]}
+          sizes="(min-width: 1024px) 440px, (min-width: 640px) 384px, 352px"
+          loading="eager"
+          fetchpriority="high"
+          class="relative h-auto w-full"
+        />
+      </div>
+    </div>
+  </section>
+
+  <Consultorios />
+
+  <!-- CONDICIONES -->
+  <section class="section">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Qué tratamos"
+        title="¿En qué te puedo ayudar?"
+        text="La osteopatía y la kinesiología trabajan sobre el origen del dolor, no solo sobre el síntoma."
+      />
+      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {condiciones.map((c) => (
+          <li class="card reveal">
+            <span class="icon-badge"><Icon name={c.icon} /></span>
+            <h3 class="mt-4 text-xl">{c.title}</h3>
+            <p class="mt-2 text-[0.95rem] text-muted">{c.desc}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="reveal mt-10 text-center">
+        <a href={waLink('Hola Francisco, quería consultarte por mi caso.')} target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline">
+          ¿No ves tu caso? Consultame por WhatsApp <Icon name="ArrowRight" size={18} />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- CÓMO ES UNA SESIÓN -->
+  <section class="section bg-sand/60">
+    <div class="container-page grid items-center gap-12 lg:grid-cols-2">
+      <div class="reveal overflow-hidden rounded-[1.25rem] bg-primary-dark shadow-[var(--shadow-soft)]">
+        <video class="aspect-video w-full" controls preload="none" playsinline poster={poster.src}>
+          <source src="/media/tratamiento.mp4" type="video/mp4" />
+          Tu navegador no puede reproducir este video.
+        </video>
+      </div>
+      <div>
+        <SectionHeading align="left" eyebrow="La consulta" title="¿Cómo es una sesión?" />
+        <ol class="mt-8 space-y-6">
+          {pasos.map((p, i) => (
+            <li class="reveal flex gap-4">
+              <span class="flex size-10 shrink-0 items-center justify-center rounded-full border border-primary/30 font-display text-lg text-primary">{i + 1}</span>
+              <div>
+                <h3 class="text-xl">{p.title}</h3>
+                <p class="mt-1 text-muted">{p.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="reveal mt-8 text-sm text-muted">No necesitás orden médica. Si tenés estudios previos, traelos a la primera consulta.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ -->
+  <section class="section">
+    <div class="container-page">
+      <SectionHeading eyebrow="Por qué elegirme" title="Atención cercana, con respaldo profesional" />
+      <ul class="mt-12 grid gap-8 md:grid-cols-3">
+        {razones.map((r) => (
+          <li class="reveal text-center">
+            <span class="icon-badge size-14"><Icon name={r.icon} size={26} /></span>
+            <h3 class="mt-4 text-xl">{r.title}</h3>
+            <p class="mx-auto mt-2 max-w-xs text-muted">{r.desc}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="reveal mt-12 text-center">
+        <a href="/sobre-mi" class="btn-outline">Conocé mi formación <Icon name="ArrowRight" size={18} /></a>
+      </p>
+    </div>
+  </section>
+
+  <CTABand />
+</Layout>
